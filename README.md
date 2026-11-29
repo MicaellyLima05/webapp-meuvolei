@@ -1,4 +1,4 @@
-# Vôlei Brasil & Mundo
+# Meu Vôlei
 
 Front estático (`public/`) + funções serverless na Vercel (`api/`, `lib/`). Sem build.
 
