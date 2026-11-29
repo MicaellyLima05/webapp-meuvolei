@@ -1,3 +1,33 @@
-{"name":"volei-brasil","private":true,"type":"module","engines":{"node":">=20"},
- "scripts":{"dev":"vercel dev","vapid":"node scripts/vapid.mjs","discover":"node --env-file=.env scripts/discover.mjs"},
- "dependencies":{"@upstash/redis":"^1.34.0","web-push":"^3.6.7"}}
+{
+  "name": "meu-volei",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "vapid": "node scripts/vapid.mjs",
+    "discover": "node --env-file=.env scripts/discover.mjs"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.0",
+    "web-push": "^3.6.7"
+  },
+  "description": "Front estático (`public/`) + funções serverless na Vercel (`api/`, `lib/`). Sem build.",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MicaellyLima05/webapp-meuvolei.git"
+  },
+  "author": "Micaelly Lima",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/MicaellyLima05/webapp-meuvolei/issues"
+  },
+  "homepage": "https://github.com/MicaellyLima05/webapp-meuvolei#readme"
+}
