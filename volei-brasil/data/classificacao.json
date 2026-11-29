@@ -1,0 +1,411 @@
+{
+ "_ajuda": "cols+linhas = tabela. info = textos. atualizado = data/fonte exibida.",
+ "superliga": {
+  "titulo": "Superliga Feminina 2026/27",
+  "atualizado": "Fase classificatória, após jogos de 27/11. Os 8 primeiros vão aos playoffs e os 2 últimos caem para a Superliga B.",
+  "fonte": "https://cbv.com.br/volei-de-quadra/superliga-a-feminina",
+  "cols": [
+   "#",
+   "Time",
+   "Pts",
+   "J",
+   "V",
+   "D"
+  ],
+  "linhas": [
+   [
+    "1",
+    "Sesc RJ Flamengo",
+    "21",
+    "7",
+    "7",
+    "0"
+   ],
+   [
+    "2",
+    "Dentil Praia Clube",
+    "20",
+    "8",
+    "7",
+    "1"
+   ],
+   [
+    "3",
+    "Sesi Bauru",
+    "19",
+    "8",
+    "7",
+    "1"
+   ],
+   [
+    "4",
+    "Gerdau Minas",
+    "18",
+    "7",
+    "6",
+    "1"
+   ],
+   [
+    "5",
+    "Osasco São Cristóvão Saúde",
+    "15",
+    "8",
+    "5",
+    "3"
+   ],
+   [
+    "6",
+    "Brusque",
+    "11",
+    "6",
+    "3",
+    "3"
+   ],
+   [
+    "7",
+    "Pinheiros",
+    "7",
+    "6",
+    "3",
+    "3"
+   ],
+   [
+    "8",
+    "Batavo Mackenzie",
+    "6",
+    "7",
+    "2",
+    "5"
+   ],
+   [
+    "9",
+    "Fluminense",
+    "4",
+    "7",
+    "1",
+    "6"
+   ],
+   [
+    "10",
+    "Paulistano Barueri",
+    "4",
+    "8",
+    "1",
+    "7"
+   ],
+   [
+    "11",
+    "Sancor Londrina",
+    "1",
+    "6",
+    "0",
+    "6"
+   ],
+   [
+    "12",
+    "Brasília Vôlei",
+    "0",
+    "7",
+    "0",
+    "7"
+   ]
+  ]
+ },
+ "lva1": {
+  "titulo": "LVF Serie A1 2026/27",
+  "atualizado": "Antes dos jogos de domingo (29/11). Fonte: VolleyNews.",
+  "fonte": "https://www.volleynews.it/category/serie-a/a1femminile/",
+  "cols": [
+   "#",
+   "Squadra",
+   "Pt",
+   "V",
+   "D"
+  ],
+  "linhas": [
+   [
+    "1",
+    "Conegliano",
+    "30",
+    "10",
+    "0"
+   ],
+   [
+    "2",
+    "Milano",
+    "30",
+    "10",
+    "1"
+   ],
+   [
+    "3",
+    "Chieri",
+    "25",
+    "9",
+    "1"
+   ],
+   [
+    "4",
+    "Vallefoglia",
+    "23",
+    "8",
+    "2"
+   ],
+   [
+    "5",
+    "Scandicci",
+    "23",
+    "7",
+    "4"
+   ],
+   [
+    "6",
+    "Bergamo",
+    "17",
+    "7",
+    "3"
+   ],
+   [
+    "7",
+    "Novara",
+    "16",
+    "5",
+    "5"
+   ],
+   [
+    "8",
+    "Consolini",
+    "12",
+    "4",
+    "6"
+   ],
+   [
+    "9",
+    "Talmassons",
+    "12",
+    "4",
+    "7"
+   ],
+   [
+    "10",
+    "Uyba Busto Arsizio",
+    "8",
+    "2",
+    "8"
+   ],
+   [
+    "11",
+    "Firenze",
+    "7",
+    "2",
+    "8"
+   ],
+   [
+    "12",
+    "Macerata",
+    "6",
+    "2",
+    "8"
+   ],
+   [
+    "13",
+    "Cuneo",
+    "4",
+    "1",
+    "10"
+   ],
+   [
+    "14",
+    "Brescia",
+    "3",
+    "1",
+    "9"
+   ]
+  ]
+ },
+ "fivb": {
+  "titulo": "Ranking mundial feminino FIVB",
+  "atualizado": "Top 17 em 15/10/2026. Confira o ranking completo no site oficial.",
+  "fonte": "https://br.volleyballworld.com/volleyball/world-ranking/women",
+  "cols": [
+   "#",
+   "Seleção",
+   "Pontos"
+  ],
+  "linhas": [
+   [
+    "1",
+    "Itália",
+    "468.93"
+   ],
+   [
+    "2",
+    "Brasil",
+    "420.13"
+   ],
+   [
+    "3",
+    "Turquia",
+    "411.83"
+   ],
+   [
+    "4",
+    "Estados Unidos",
+    "366.40"
+   ],
+   [
+    "5",
+    "Polônia",
+    "360.04"
+   ],
+   [
+    "6",
+    "Japão",
+    "337.16"
+   ],
+   [
+    "7",
+    "China",
+    "324.90"
+   ],
+   [
+    "8",
+    "Canadá",
+    "321.52"
+   ],
+   [
+    "9",
+    "Sérvia",
+    "316.36"
+   ],
+   [
+    "10",
+    "Holanda",
+    "296.82"
+   ],
+   [
+    "11",
+    "Rússia",
+    "285.21"
+   ],
+   [
+    "12",
+    "Alemanha",
+    "256.45"
+   ],
+   [
+    "13",
+    "Tailândia",
+    "244.01"
+   ],
+   [
+    "14",
+    "Rep. Dominicana",
+    "236.00"
+   ],
+   [
+    "15",
+    "Rep. Tcheca",
+    "233.14"
+   ],
+   [
+    "16",
+    "Bélgica",
+    "231.32"
+   ],
+   [
+    "17",
+    "França",
+    "225.88"
+   ]
+  ]
+ },
+ "vnl": {
+  "titulo": "VNL feminina 2027",
+  "atualizado": "Ainda não começou: a fase preliminar vai de 2 de junho a 11 de julho e a fase final, de 21 a 25 de julho (sede a definir). Veja os jogos do Brasil por semana:",
+  "fonte": "https://www.otempo.com.br/sports/volei/2026/11/26/brasil-na-vnl-feminina-2027-veja-datas-e-todos-os-jogos-da-competicao",
+  "cols": [
+   "Semana",
+   "Sede",
+   "Brasil x"
+  ],
+  "linhas": [
+   [
+    "1ª (2–6 jun)",
+    "São Paulo (BRA)",
+    "Itália"
+   ],
+   [
+    "1ª (2–6 jun)",
+    "São Paulo (BRA)",
+    "Polônia"
+   ],
+   [
+    "1ª (2–6 jun)",
+    "São Paulo (BRA)",
+    "Rep. Tcheca"
+   ],
+   [
+    "1ª (2–6 jun)",
+    "São Paulo (BRA)",
+    "Rússia"
+   ],
+   [
+    "2ª (16–20 jun)",
+    "Estados Unidos",
+    "EUA"
+   ],
+   [
+    "2ª (16–20 jun)",
+    "Estados Unidos",
+    "Japão"
+   ],
+   [
+    "2ª (16–20 jun)",
+    "Estados Unidos",
+    "Bélgica"
+   ],
+   [
+    "2ª (16–20 jun)",
+    "Estados Unidos",
+    "Sérvia"
+   ],
+   [
+    "3ª (7–11 jul)",
+    "Brasil (cidade a definir)",
+    "Tailândia"
+   ],
+   [
+    "3ª (7–11 jul)",
+    "Brasil (cidade a definir)",
+    "China"
+   ],
+   [
+    "3ª (7–11 jul)",
+    "Brasil (cidade a definir)",
+    "Ucrânia"
+   ],
+   [
+    "3ª (7–11 jul)",
+    "Brasil (cidade a definir)",
+    "Alemanha"
+   ]
+  ],
+  "info": [
+   "Abertura: Itália x Brasil, em São Paulo, em 2 de junho. É a primeira vez que o Brasil recebe duas semanas da VNL feminina."
+  ]
+ },
+ "copa": {
+  "titulo": "Copa do Mundo feminina 2027",
+  "atualizado": "Ainda não começou.",
+  "fonte": "https://www.fivb.com/montreal-quebec-city-set-to-host-2027-fivb-womens-volleyball-world-cup/",
+  "cols": [],
+  "linhas": [],
+  "info": [
+   "De 20 de agosto a 5 de setembro de 2027, nos EUA e no Canadá, com 32 seleções.",
+   "Fase de grupos e oitavas (20 a 28/8): Montreal, Quebec, Omaha e Orlando.",
+   "Quartas, semifinais e final: Anaheim (Honda Center).",
+   "O torneio substitui o antigo Campeonato Mundial. A classificação aparece aqui quando os jogos começarem."
+  ]
+ }
+}
