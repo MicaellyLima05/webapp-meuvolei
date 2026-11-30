@@ -7,10 +7,10 @@
   },
   "scripts": {
     "dev": "vercel dev",
-    "build": "node scripts/snapshot.mjs",
     "vapid": "node scripts/vapid.mjs",
     "discover": "node --env-file=.env scripts/discover.mjs",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "build": "node scripts/snapshot.mjs"
   },
   "dependencies": {
     "@upstash/redis": "^1.34.0",
