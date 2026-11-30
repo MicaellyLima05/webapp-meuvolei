@@ -1,5 +1,5 @@
-const C = 'volei-v3';
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/icon.svg']))); self.skipWaiting(); });
+const C = 'volei-v4';
+self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['/']))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).pathname.startsWith('/api/')) return;
@@ -7,7 +7,7 @@ self.addEventListener('fetch', e => {
 });
 self.addEventListener('push', e => {
   const d = e.data ? e.data.json() : {};
-  e.waitUntil(self.registration.showNotification(d.title || 'Vôlei', { body: d.body, icon: '/icon.svg', badge: '/icon.svg', tag: d.tag, data: { url: d.url || '/' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'Vôlei', { body: d.body, icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', tag: d.tag, data: { url: d.url || '/' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

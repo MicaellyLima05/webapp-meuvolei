@@ -8,11 +8,13 @@
   "scripts": {
     "dev": "vercel dev",
     "vapid": "node scripts/vapid.mjs",
-    "discover": "node --env-file=.env scripts/discover.mjs"
+    "discover": "node --env-file=.env scripts/discover.mjs",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "@upstash/redis": "^1.34.0",
-    "web-push": "^3.6.7"
+    "web-push": "^3.6.7",
+    "sharp": "^0.33.5"
   },
   "description": "Front estático (`public/`) + funções serverless na Vercel (`api/`, `lib/`). Sem build.",
   "version": "1.0.0",
