@@ -3,11 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Meu Vôlei</title>
 <meta name="theme-color" content="#0b2bd6">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="/manifest.webmanifest?v=2"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu Vôlei">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
-<style>
+<style>@font-face{font-family:'Anton';font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/anton-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(/fonts/barlow-condensed-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
 :root{--az:#0b2bd6;--az2:#0820a3;--am:#ffdf00;--vd:#009c3b;--br:#fff;--tx:#0a1647;color-scheme:light}
 *{box-sizing:border-box;margin:0}
 body{font-family:'Barlow Condensed',system-ui,sans-serif;font-weight:500;font-size:18px;background:var(--az);color:var(--br);
@@ -61,7 +60,7 @@ footer{margin:26px 0 8px;font-size:14px;opacity:.8}
 
 <h2>Classificações e rankings</h2>
 <div class="rank" id="rank"></div>
-<footer>Horários no fuso de Brasília. Horários de Brasília. Jogos e tabelas atualizados automaticamente quando a API está configurada. Confira sempre a programação oficial.</footer>
+<footer>Horários no fuso de Brasília. Horários de Brasília. Jogos e tabelas atualizados automaticamente quando a API está configurada. Confira sempre a programação oficial.<div id="dbg" style="margin-top:6px"></div></footer>
 </div>
 <dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button aria-label="Fechar" id="x">×</button></div><div class="db" id="dbody"></div></dialog>
 <script>
@@ -97,11 +96,15 @@ function render(){
   msg='<div class="vazio" style="grid-column:1/-1"><b>Nenhum jogo hoje para este filtro.</b></div>';}
  $('#jogos').innerHTML=msg+lista.map(card).join('');}
 
+const dbg={};
+function mostrarDbg(){if(location.hash!=='#debug')return;const n=performance.getEntriesByType('navigation')[0]||{};$('#dbg').textContent=`página ${Math.round(n.responseEnd||0)}ms · carregou em ${Math.round(n.loadEventEnd||0)}ms · api ${dbg.api??'…'}ms · dados: ${dbg.api!=null?'api':dbg.cache?'cache local':dbg.fonte||'nenhum'} · ${isPhone?'celular':'desktop'} · app v7 · sw ${navigator.serviceWorker?.controller?'ativo':'não'}`}
 const ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 async function carregar(){
  if(!jogos.length)$('#jogos').innerHTML='<div class="vazio">Carregando jogos…</div>';
- try{jogos=(await (await fetch('/api/jogos')).json()).jogos;localStorage.setItem('jogos',JSON.stringify(jogos));render()}
- catch(e){if(!jogos.length)$('#jogos').innerHTML='<div class="vazio">Não foi possível carregar os jogos. Tente de novo em instantes.</div>'}}
+ const t0=performance.now();
+ try{jogos=(await (await fetch('/api/jogos',{signal:AbortSignal.timeout(25000)})).json()).jogos;dbg.api=Math.round(performance.now()-t0);localStorage.setItem('jogos',JSON.stringify(jogos));render();mostrarDbg()}
+ catch(e){if(!dbg.retry){dbg.retry=1;setTimeout(carregar,8000)}
+  if(!jogos.length)$('#jogos').innerHTML='<div class="vazio">Não foi possível carregar os jogos. Tente de novo em instantes.</div>'}}
 
 const b64=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function sync(){const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub)return;
@@ -139,10 +142,14 @@ function abrir(k){const d=rk[k];$('#dt').textContent=d.titulo;
  $('#dlg').showModal()}
 
 (async()=>{
- if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');
+ if('serviceWorker'in navigator){const tinha=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('/sw.js').then(r=>r.update()).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha)location.reload()})}
  const pintaRank=()=>{$('#rank').innerHTML=Object.entries(rk).map(([k,v])=>`<button data-rk="${k}">${esc(v.titulo)}</button>`).join('')};
- jogos=ler('jogos')||[];if(jogos.length)render();      // mostra o último estado na hora
+ jogos=ler('jogos')||[];dbg.cache=jogos.length>0;if(jogos.length)render();mostrarDbg();      // mostra o último estado na hora
  rk=ler('rk')||{};pintaRank();
+ if(!jogos.length)fetch('/data/jogos.json').then(r=>r.json()).then(j=>{if(!jogos.length&&j.jogos?.length){jogos=j.jogos;dbg.fonte='deploy';render();mostrarDbg()}}).catch(()=>{});
+ if(!Object.keys(rk).length)fetch('/data/classificacao.json').then(r=>r.json()).then(j=>{if(!Object.keys(rk).length){rk=j;pintaRank()}}).catch(()=>{});
  carregar();setInterval(carregar,300000);
  fetch('/api/classificacao').then(r=>r.json()).then(j=>{rk=j;localStorage.setItem('rk',JSON.stringify(j));pintaRank()}).catch(()=>{});
  renderNotif();
