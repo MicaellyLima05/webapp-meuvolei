@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Meu Vôlei</title>
+<title>Vôlei Brasil & Mundo</title>
 <meta name="theme-color" content="#0b2bd6">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
 <link rel="apple-touch-icon" href="/icon.svg">
@@ -48,7 +48,7 @@ footer{margin:26px 0 8px;font-size:14px;opacity:.8}
 @media(prefers-reduced-motion:no-preference){.jogo{animation:in .4s ease both}@keyframes in{from{transform:scale(.97);opacity:0}}}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .t img{border-radius:50%;object-fit:contain;background:#fff}.live{background:#e11d48;color:#fff;border-radius:6px;padding:1px 8px}.notif label{display:flex;gap:6px;align-items:center}.notif input{width:20px;height:20px;accent-color:var(--am)}</style></head><body><div class="wrap">
-<header><h1>Meu Vôlei<em>Brasil &amp; Mundo</em></h1><div class="hora">Horário de Brasília<br><b id="hoje"></b></div></header>
+<header><h1>Vôlei<em>Brasil &amp; Mundo</em></h1><div class="hora">Horário de Brasília<br><b id="hoje"></b></div></header>
 
 <h2 id="tit">Jogos de hoje</h2>
 <div class="chips" role="group" aria-label="Filtro">
@@ -58,7 +58,7 @@ footer{margin:26px 0 8px;font-size:14px;opacity:.8}
 <div id="jogos" class="grid"></div>
 <div class="notif" id="notif"></div>
 
-<h2>Classificações</h2>
+<h2>Classificações e rankings</h2>
 <div class="rank" id="rank"></div>
 <footer>Horários no fuso de Brasília. Horários de Brasília. Jogos e tabelas atualizados automaticamente quando a API está configurada. Confira sempre a programação oficial.</footer>
 </div>
@@ -96,9 +96,11 @@ function render(){
   msg='<div class="vazio" style="grid-column:1/-1"><b>Nenhum jogo hoje para este filtro.</b></div>';}
  $('#jogos').innerHTML=msg+lista.map(card).join('');}
 
+const ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 async function carregar(){
- try{jogos=(await (await fetch('/api/jogos')).json()).jogos;render()}
- catch(e){$('#jogos').innerHTML='<div class="vazio">Não foi possível carregar os jogos. Tente de novo em instantes.</div>'}}
+ if(!jogos.length)$('#jogos').innerHTML='<div class="vazio">Carregando jogos…</div>';
+ try{jogos=(await (await fetch('/api/jogos')).json()).jogos;localStorage.setItem('jogos',JSON.stringify(jogos));render()}
+ catch(e){if(!jogos.length)$('#jogos').innerHTML='<div class="vazio">Não foi possível carregar os jogos. Tente de novo em instantes.</div>'}}
 
 const b64=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function sync(){const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub)return;
@@ -137,9 +139,11 @@ function abrir(k){const d=rk[k];$('#dt').textContent=d.titulo;
 
 (async()=>{
  if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js');
+ const pintaRank=()=>{$('#rank').innerHTML=Object.entries(rk).map(([k,v])=>`<button data-rk="${k}">${esc(v.titulo)}</button>`).join('')};
+ jogos=ler('jogos')||[];if(jogos.length)render();      // mostra o último estado na hora
+ rk=ler('rk')||{};pintaRank();
  carregar();setInterval(carregar,300000);
- try{rk=await (await fetch('/api/classificacao')).json();
-  $('#rank').innerHTML=Object.entries(rk).map(([k,v])=>`<button data-rk="${k}">${esc(v.titulo)}</button>`).join('')}catch(e){}
+ fetch('/api/classificacao').then(r=>r.json()).then(j=>{rk=j;localStorage.setItem('rk',JSON.stringify(j));pintaRank()}).catch(()=>{});
  renderNotif();
 })();
 </script></body></html>
