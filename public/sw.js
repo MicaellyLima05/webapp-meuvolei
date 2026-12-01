@@ -1,7 +1,7 @@
-const C = 'volei-v7';
+const C = 'volei-v8';
 const PRE = ['/', '/manifest.webmanifest', '/fonts/anton-latin-400-normal.woff2', '/fonts/barlow-condensed-latin-500-normal.woff2',
   '/fonts/barlow-condensed-latin-700-normal.woff2', '/icon-192.png', '/icon-512.png', '/favicon-32.png'];
-const OPC = ['/data/jogos.json', '/data/classificacao.json']; // opcionais: não impedem a instalação
+const OPC = ['/data/jogos.json', '/data/classificacao.json', '/data/resultados.json']; // opcionais: não impedem a instalação
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(async c => { await c.addAll(PRE.map(u => new Request(u, { cache: 'reload' }))); await Promise.all(OPC.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {}))); }));
